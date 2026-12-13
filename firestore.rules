@@ -1,0 +1,35 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 빈집 수리 일지: 누구나 읽고, 로그인한 사람이 쓰고, 본인 것만 고치고 지운다.
+    match /repairLogs/{logId} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && validLog(request.resource.data);
+      allow update: if request.auth != null
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.createdAt == resource.data.createdAt
+        && validLog(request.resource.data);
+      allow delete: if request.auth != null
+        && resource.data.uid == request.auth.uid;
+    }
+
+    // 화면 검증(src/lib/validateLog.ts)을 거치지 않은 요청도 여기서 한 번 더 막는다.
+    function validLog(d) {
+      return d.keys().hasOnly(['title', 'stage', 'workDate', 'cost', 'content',
+                               'uid', 'authorName', 'createdAt', 'updatedAt'])
+        && d.title is string && d.title.size() > 0 && d.title.size() <= 60
+        && d.stage in ['demolition', 'carpentry', 'plumbing', 'electric', 'finish', 'etc']
+        && d.workDate is string && d.workDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && (d.cost == null || (d.cost is int && d.cost >= 0 && d.cost <= 1000000000))
+        && d.content is string && d.content.size() > 0 && d.content.size() <= 2000
+        && d.authorName is string && d.authorName.size() > 0 && d.authorName.size() <= 20
+        && d.updatedAt == request.time;
+    }
+  }
+}
