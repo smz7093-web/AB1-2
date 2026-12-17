@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { formatCost } from "../../lib/format";
+import { MAX_LOGS } from "../../lib/repairLogs";
 import type { RepairLog, Stage } from "../../lib/types";
 import { EmptyState } from "../status/EmptyState";
 import { LogList } from "./LogList";
@@ -21,6 +22,11 @@ export function FilteredLogs({ logs, stage, keyword }: { logs: RepairLog[]; stag
       <p aria-live="polite" className="text-ink-2">
         {filtered.length}건 · 비용 합계 <b className="text-ink">{formatCost(totalCost)}</b>
       </p>
+      {logs.length >= MAX_LOGS && (
+        <p className="text-sm text-ink-2">
+          최근 작업일 순으로 {MAX_LOGS}건까지만 불러옵니다. 건수와 합계, 검색도 이 안에서 계산합니다.
+        </p>
+      )}
       {filtered.length > 0 ? (
         <LogList logs={filtered} />
       ) : (

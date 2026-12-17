@@ -1,4 +1,3 @@
-import { useNavigate } from "react-router";
 import { LogList } from "../components/logs/LogList";
 import { AsyncView } from "../components/status/AsyncView";
 import { EmptyState } from "../components/status/EmptyState";
@@ -13,13 +12,11 @@ import { errorMessage } from "../lib/errors";
 export function MyPage() {
   const { user, signOut } = useAuth();
   const { state, reload } = useLogs(user?.uid);
-  const navigate = useNavigate();
   const showToast = useToast();
 
   async function handleSignOut() {
     try {
-      // 홈으로 먼저 나간다. 여기서 바로 로그아웃하면 보호 라우트가 로그인 화면으로 보낸다.
-      await navigate("/");
+      // 로그아웃하면 보호 라우트(RequireAuth)가 홈으로 보낸다.
       await signOut();
       showToast("로그아웃했습니다.");
     } catch (error) {

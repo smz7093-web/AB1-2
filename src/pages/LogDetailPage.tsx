@@ -6,6 +6,7 @@ import { AsyncView } from "../components/status/AsyncView";
 import { ButtonLink } from "../components/ui/Button";
 import { useAuth } from "../contexts/auth";
 import { useToast } from "../contexts/toast";
+import { useIsMounted } from "../hooks/useIsMounted";
 import { useLog } from "../hooks/useLog";
 import { deleteLog } from "../lib/repairLogs";
 
@@ -15,12 +16,13 @@ export function LogDetailPage() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const showToast = useToast();
+  const isMounted = useIsMounted();
 
   async function handleDelete() {
     await deleteLog(id);
     showToast("일지를 삭제했습니다.");
     // replace: 뒤로 가기를 눌러도 지운 일지로 돌아가지 않는다.
-    navigate("/logs", { replace: true });
+    if (isMounted()) navigate("/logs", { replace: true });
   }
 
   return (

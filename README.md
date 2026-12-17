@@ -69,7 +69,7 @@ src/
 │   ├── layout/   Layout, Header, RequireAuth
 │   ├── logs/     LogList, LogCard, LogForm, StageFilter 등 일지 전용
 │   └── auth/     LoginForm
-├── hooks/        useFetch, useLogs, useLog, useLogForm
+├── hooks/        useFetch, useLogs, useLog, useLogForm, useIsMounted
 ├── contexts/     로그인 사용자, 알림 (전역 상태)
 └── lib/          Firestore 요청, 검증, 타입, 오류 문구
 ```
@@ -123,4 +123,4 @@ src/
 ## 보안
 
 - `.env`는 `.gitignore`에 넣어 저장소에 올리지 않습니다.
-- Firebase 웹 설정 값은 배포된 사이트의 코드에 포함됩니다. 그래서 실제 데이터 보호는 `firestore.rules`가 맡습니다. 읽기는 누구나, 쓰기는 로그인한 사람이, 수정과 삭제는 작성자만 할 수 있습니다.
+- Firebase 웹 설정 값은 배포된 사이트의 코드에 포함됩니다. 그래서 실제 데이터 보호는 `firestore.rules`가 맡습니다. 읽기는 누구나, 쓰기는 로그인한 사람이, 수정과 삭제는 작성자만 할 수 있습니다. 작성자 이름은 로그인한 계정의 이름과 같아야 합니다.

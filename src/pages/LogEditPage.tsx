@@ -7,6 +7,7 @@ import { ButtonLink } from "../components/ui/Button";
 import { PageTitle } from "../components/ui/PageTitle";
 import { useAuth } from "../contexts/auth";
 import { useToast } from "../contexts/toast";
+import { useIsMounted } from "../hooks/useIsMounted";
 import { useLog } from "../hooks/useLog";
 import { updateLog } from "../lib/repairLogs";
 import type { RepairLogInput } from "../lib/types";
@@ -17,11 +18,12 @@ export function LogEditPage() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const showToast = useToast();
+  const isMounted = useIsMounted();
 
   async function handleSubmit(input: RepairLogInput) {
     await updateLog(id, input);
     showToast("일지를 수정했습니다.");
-    navigate(`/logs/${id}`, { replace: true });
+    if (isMounted()) navigate(`/logs/${id}`, { replace: true });
   }
 
   return (
