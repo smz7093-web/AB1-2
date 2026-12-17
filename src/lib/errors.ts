@@ -3,6 +3,8 @@ const MESSAGES: Record<string, string> = {
   "not-found": "이미 삭제된 일지입니다.",
   "resource-exhausted": "요청이 많아 잠시 처리할 수 없습니다. 조금 뒤에 다시 시도하세요.",
   "auth/invalid-credential": "이메일 또는 비밀번호가 맞지 않습니다.",
+  "auth/wrong-password": "이메일 또는 비밀번호가 맞지 않습니다.",
+  "auth/user-not-found": "이메일 또는 비밀번호가 맞지 않습니다.",
   "auth/email-already-in-use": "이미 가입한 이메일입니다. 로그인해 주세요.",
   "auth/invalid-email": "이메일 형식이 맞지 않습니다.",
   "auth/weak-password": "비밀번호는 6자 이상이어야 합니다.",
